@@ -663,9 +663,12 @@ body.lights-off .screen.curtains-open .sc-curtains { opacity: 0; }
 .screen.post-roll .credits { opacity: 1; pointer-events: auto; }
 /* 左：下から一定の速さで上がり、画面の上へ消えていく（上下の端はなめらかに消える）。
    2026-11-19 オーナー「文字が小さすぎる。可能な限り大きく」→ 役目を上、名前を下にして真ん中にそろえ、前の約2倍の大きさに */
-/* 2026-11-19 オーナー：左の列の幅は文字（題名も含む）のいちばん広い行ちょうど。流れる文字と題名を同じ升目に重ね、広いほうに合わせる */
+/* 2026-11-19 オーナー：流れる文字と題名を同じ升目に重ねる。
+   2026-11-22 オーナー：左右の余白を3作品で同じにする。LAST HOPE の幅（いちばん広い行ちょうど＝45.63cqw）に固定。
+   左右の余白は (100 - 45.63 - 3 - 37) / 2 ≒ 7.2cqw
+   2026-12-11 オーナー：45.63 ちょうどだと、その行（Nano Banana Pro / Seedance 2.0）が 0.14px の差で折り返して「2.0」が落ちたので 45.8cqw に（余白は約 7.1cqw） */
 .cr-roll {
-  position: relative; flex: 0 0 auto; max-width: 60cqw; overflow: hidden;
+  position: relative; flex: 0 0 45.8cqw; overflow: hidden;
   display: grid; grid-template: 100% / auto;
   -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
   mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);

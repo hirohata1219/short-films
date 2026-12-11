@@ -428,7 +428,9 @@ window.addEventListener('pageshow', () => document.body.classList.remove('leavin
         addEventListener('resize', rebuild);
         title.style.setProperty('--fade', (parseFloat(title.dataset.fade) || 2.5) + 's');
         laterC(at, () => title.classList.add('show', 'show-' + (title.dataset.mode || 'slow')));
-        scenes.forEach((im, i) => laterC(ROLL_START + i * (BANG - ROLL_START) / scenes.length, () => { scenes.forEach(x => x.classList.remove('on')); im.classList.add('on'); }));
+        // 2026-11-22 オーナー：右の写真は、左の文字が流れ始めてから 1秒後にふわっと出す（3作品とも）。残りの写真はそこから最後の画面までを等分
+        const SC0 = ROLL_START + 1000;
+        scenes.forEach((im, i) => laterC(SC0 + i * (BANG - SC0) / scenes.length, () => { scenes.forEach(x => x.classList.remove('on')); im.classList.add('on'); }));
       });
       laterC(BANG, showFinal);
     };
